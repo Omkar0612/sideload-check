@@ -166,6 +166,16 @@ def _slice(data: bytes) -> tuple[bytes, bytes]:
     return data[4 : 4 + n], data[4 + n :]
 
 
+def installed_certificate(adb: Adb, package: str, sdk: int) -> str:
+    """The same, for an app installed on the phone."""
+    paths = [p[8:] for p in adb.shell(f"pm path {package}").splitlines() if p.startswith("package:/")]
+    base = [p for p in paths if p.endswith("/base.apk")] or paths
+    if len(base) != 1:
+        raise ValueError("app file not found")
+    size = int(adb.shell(f"stat -c %s {shlex.quote(base[0])}"))
+    return certificate(lambda start, count: adb.read(base[0], start, count), size, sdk)
+
+
 def scan(adb: Adb, include_play: bool = False, progress=lambda text: None) -> list[App]:
     """Installed apps that did not come with the phone, with the certificate that signed each one."""
     answer = adb.shell("getprop ro.build.version.sdk")
@@ -188,13 +198,7 @@ def scan(adb: Adb, include_play: bool = False, progress=lambda text: None) -> li
             app.package, app.note = _printable(app.package), "unusual name, skipped"
             continue
         try:
-            paths = [p[8:] for p in adb.shell(f"pm path {app.package}").splitlines() if p.startswith("package:/")]
-            base = [p for p in paths if p.endswith("/base.apk")] or paths
-            if len(base) != 1:
-                raise ValueError("app file not found")
-            path = base[0]
-            size = int(adb.shell(f"stat -c %s {shlex.quote(path)}"))
-            app.certificate = certificate(lambda start, count: adb.read(path, start, count), size, sdk)
+            app.certificate = installed_certificate(adb, app.package, sdk)
         except (ValueError, Stop) as e:
             app.note = f"signing key not read: {e}"
     return apps

@@ -48,4 +48,21 @@ for package, (certificates, installer) in expected.items():
     problems += not good
     print("OK  " if good else "BAD ", package, "| tool:", app, "| apksigner:", sorted(certificates), "| installer:", installer)
 print("All apps seen by the tool:", sorted(found))
+
+# Google's own apps carry Google's real keys, so with an API key at least one must be a full match.
+key = os.environ.get(s.KEY_VARIABLE)
+if key and s.PLAY in adb.shell("pm list packages"):
+    answers = []
+    for package in (s.PLAY, "com.google.android.gms", "com.google.android.youtube"):
+        try:
+            app = s.App(package, "", s.installed_certificate(adb, package, int(sdk)))
+        except (ValueError, s.Stop) as e:
+            print("LIVE", package, "not read:", e)
+            continue
+        s.look_up(app, key)
+        answers.append(app.status)
+        print("LIVE", package, app.certificate, app.status, app.note)
+    if "REGISTERED" not in answers:
+        print("BAD  no Google app matched its registered key")
+        problems += 1
 sys.exit(bool(problems))
