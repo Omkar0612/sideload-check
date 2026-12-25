@@ -114,10 +114,9 @@ elif command.startswith("pm path"):
     name = command.split()[-1]
     out.write(f"package:/data/app/{{name}}/split_a.apk\\npackage:/data/app/{{name}}/base.apk\\n".encode())
 elif command.startswith("stat"): out.write(str(path().stat().st_size).encode())
-elif command.startswith("tail"):
-    tail, head = re.findall(r"-c (\\d+)", command)
-    data = path().read_bytes()
-    out.write(data[len(data) - int(tail):][:int(head)])
+elif command.startswith("dd"):
+    skip, count = (int(re.search(name + r"=(\\d+)", command)[1]) for name in ("skip", "count"))
+    out.write(path().read_bytes()[skip * 4096 : (skip + count) * 4096])
 """,
         encoding="utf-8",
     )

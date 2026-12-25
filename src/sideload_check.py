@@ -89,9 +89,12 @@ class Adb:
     def shell(self, command: str) -> str:
         return self.run("shell", command).decode(errors="replace").strip()
 
-    def read(self, path: str, size: int, start: int, count: int) -> bytes:
+    def read(self, path: str, start: int, count: int) -> bytes:
         """Read part of a file on the phone, so a 100 MB app costs a few KB."""
-        data = self.run("exec-out", f"tail -c {size - start} {shlex.quote(path)} | head -c {count}")
+        # dd in whole blocks, because head on Android 8 has no -c option.
+        first, last = start // 4096, (start + count - 1) // 4096
+        command = f"dd if={shlex.quote(path)} bs=4096 skip={first} count={last - first + 1} 2>/dev/null"
+        data = self.run("exec-out", command)[start - first * 4096 :][:count]
         if len(data) != count:
             raise ValueError("short read")
         return data
@@ -188,7 +191,7 @@ def scan(adb: Adb, include_play: bool = False, progress=lambda text: None) -> li
             paths = adb.shell(f"pm path {app.package}").splitlines()
             path = next(p[8:] for p in paths if p.startswith("package:") and p.endswith("base.apk"))
             size = int(adb.shell(f"stat -c %s {shlex.quote(path)}"))
-            app.certificate = certificate(lambda start, count: adb.read(path, size, start, count), size, sdk)
+            app.certificate = certificate(lambda start, count: adb.read(path, start, count), size, sdk)
         except (ValueError, StopIteration, Stop) as e:
             app.note = f"signing key not read: {e or 'app file not found'}"
     return apps

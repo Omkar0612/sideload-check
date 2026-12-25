@@ -13,7 +13,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api-level: [26, 30, 34]
+        include:
+          - { api-level: 26, target: default }
+          - { api-level: 30, target: default }
+          - { api-level: 34, target: google_apis_playstore } # locked down like a phone in a shop
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,6 +39,7 @@ jobs:
           ANDROID_STATUS_API_KEY: ${{ secrets.ANDROID_STATUS_API_KEY }}
         with:
           api-level: ${{ matrix.api-level }}
+          target: ${{ matrix.target }}
           arch: x86_64
           disable-animations: true
           script: |
