@@ -31,7 +31,7 @@ The app names above are made up.
    ```
 
 3. Turn on USB debugging on the phone, connect it and accept the prompt.
-4. Get an API key from Google. In the [Google Cloud console](https://console.cloud.google.com/), create a project, enable **Android Developer ID Status API**, then create an API key under Credentials. Restrict the key to that API.
+4. Get an API key from Google. In the [Google Cloud console](https://console.cloud.google.com/), create a project, enable **Android Developer ID Status API**, then create an API key under Credentials. On the key's page, set **API restrictions** to that API and leave **Application restrictions** at **None**. The "Android apps" option there is for calls made inside an app and would block this tool.
 5. Put the key in an environment variable:
 
    ```bash
@@ -72,7 +72,7 @@ Exit code: `0` everything checked is registered, `1` at least one app is not or 
 
 The answer can change when a developer registers, so check again later.
 
-**Status:** every change is tested on Android 8, 11 and 14 emulators, where the signing keys it reads must match Google's `apksigner`. It has not been tried on a physical phone or against Google's live service yet.
+**Status:** every change is tested on Android 8, 11 and 14 emulators, where the signing keys it reads must match Google's `apksigner`, and against Google's live service. It has not been tried on a physical phone yet, so reports from one are welcome.
 
 ## Privacy
 
