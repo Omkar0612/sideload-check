@@ -72,7 +72,7 @@ Exit code: `0` everything checked is registered, `1` at least one app is not or 
 
 The answer can change when a developer registers, so check again later.
 
-**Status:** tested with real app files and a simulated phone and Google server. It has not been tried on a real phone yet.
+**Status:** every change is tested on Android 8, 11 and 14 emulators, where the signing keys it reads must match Google's `apksigner`. It has not been tried on a physical phone or against Google's live service yet.
 
 ## Privacy
 
