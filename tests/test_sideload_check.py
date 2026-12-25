@@ -237,6 +237,25 @@ def test_unknown_android_version_stops(sdk):
         s.scan(Phone(sdk=sdk))
 
 
+@pytest.mark.parametrize(
+    "paths, note",
+    [("", "app file not found"), ("package:/a/split_1.apk\npackage:/a/split_2.apk", "app file not found")],
+)
+def test_missing_app_file_is_explained(paths, note):
+    phone = Phone()
+    phone.shell = lambda command: "34" if "getprop" in command else paths if "path" in command else "package:a.b  installer=null"
+    assert note in s.scan(phone)[0].note
+
+
+def test_app_file_with_another_name_is_read():
+    data = apk({V2: CERT_A})
+    phone = Phone()
+    phone.read = lambda path, start, count: data[start : start + count]
+    replies = {"getprop": "26", "pm list": "package:a.b  installer=null", "pm path": "package:/data/app/A/A.apk", "stat": str(len(data))}
+    phone.shell = lambda command: next(v for k, v in replies.items() if command.startswith(k))
+    assert s.scan(phone)[0].certificate == sha(CERT_A)
+
+
 def test_unreadable_app_list_is_not_an_empty_list():
     with pytest.raises(s.Stop, match="could not be read"):
         s.scan(Phone(apps="Error: java.lang.SecurityException"))

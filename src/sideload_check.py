@@ -188,12 +188,15 @@ def scan(adb: Adb, include_play: bool = False, progress=lambda text: None) -> li
             app.package, app.note = _printable(app.package), "unusual name, skipped"
             continue
         try:
-            paths = adb.shell(f"pm path {app.package}").splitlines()
-            path = next(p[8:] for p in paths if p.startswith("package:") and p.endswith("base.apk"))
+            paths = [p[8:] for p in adb.shell(f"pm path {app.package}").splitlines() if p.startswith("package:/")]
+            base = [p for p in paths if p.endswith("/base.apk")] or paths
+            if len(base) != 1:
+                raise ValueError("app file not found")
+            path = base[0]
             size = int(adb.shell(f"stat -c %s {shlex.quote(path)}"))
             app.certificate = certificate(lambda start, count: adb.read(path, start, count), size, sdk)
-        except (ValueError, StopIteration, Stop) as e:
-            app.note = f"signing key not read: {e or 'app file not found'}"
+        except (ValueError, Stop) as e:
+            app.note = f"signing key not read: {e}"
     return apps
 
 

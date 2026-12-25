@@ -15,8 +15,8 @@ jobs:
       matrix:
         include:
           - { api-level: 26, target: default }
-          - { api-level: 30, target: default }
-          - { api-level: 34, target: google_apis_playstore } # locked down like a phone in a shop
+          - { api-level: 30, target: google_apis_playstore }
+          - { api-level: 34, target: google_apis_playstore }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
