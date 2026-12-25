@@ -45,4 +45,5 @@ jobs:
           script: |
             python tests/on_android.py apps/fdroid.apk apps/settings_apk-debug.apk apps/appium-uiautomator2-server-v11.10.0.apk
             sideload-check || true
-            sideload-check --json || true
+            sideload-check --all --json || true
+            sideload-check org.fdroid.fdroid com.whatsapp com.google.android.youtube org.schabi.newpipe com.example.not.a.real.app.zz9 || true
