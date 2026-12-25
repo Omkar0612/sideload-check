@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sideload-check"
+description = "Find the apps on an Android phone that Google's developer verification could stop from updating"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Omkar Parab" }]
+requires-python = ">=3.10"
+keywords = ["android", "sideloading", "f-droid", "apk", "adb", "developer-verification", "obtainium"]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/Omkar0612/sideload-check"
+
+[project.scripts]
+sideload-check = "sideload_check:main"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.hatch.version]
+path = "src/sideload_check.py"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["src/sideload_check.py"]
+sources = ["src"]
