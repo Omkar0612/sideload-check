@@ -2,7 +2,7 @@
 
 Find the apps on your Android phone that Google's developer verification could stop from updating.
 
-In 2027 Google is extending its developer verification worldwide. Once it covers how you install apps, an app whose developer has not registered can normally be installed or updated only through Google's "advanced flow" or with adb. This tool lists the apps on your phone that did not come from Google Play and asks Google whether each one is registered.
+Google starts extending its developer verification worldwide in January 2027. Once it covers how you install apps, an app whose developer has not registered can normally be installed or updated only through Google's "advanced flow" or with adb. This tool lists the apps on your phone that did not come from Google Play and asks Google whether each one is registered.
 
 ```console
 $ sideload-check
@@ -64,7 +64,7 @@ Exit code: `0` everything checked is registered, `1` at least one app is not or 
 
 ## What it does not tell you
 
-- **When.** Checks began on 30 September 2026 in Brazil, Indonesia, Singapore and Thailand, for installs from seven app stores. Google says they expand worldwide in 2027. I found no date for apps installed straight from a file.
+- **When.** Checks began on 30 September 2026 in Brazil, Indonesia, Singapore and Thailand, for installs from seven app stores. Google says the worldwide rollout [starts in January 2027](https://www.helpnetsecurity.com/2026/11/20/android-developer-verification-power-users/) with the same seven, then reaches all countries and all ways of installing over several months. I found no exact date for apps installed straight from a file.
 - **What happens to apps you already have.** Google's FAQ covers installing and updating. It does not say what happens to an installed app you never update.
 - **Whether an app is safe.** Registered means Google knows who the developer is, nothing more.
 - **Every exception.** The rule covers certified devices with Android 8 or later. Google also lists exceptions, such as stores on managed work devices.
