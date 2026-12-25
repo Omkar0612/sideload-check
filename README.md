@@ -82,7 +82,7 @@ Google allows 1,000 checks per project per day. Google describes the API as a se
 
 ## Contributing
 
-Wrong or missing results from a real phone are the most useful reports. Say which phone, Android version and app.
+Wrong or missing results from a real phone are the most useful reports. Say which phone, Android version and app. People and AI agents are both welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ```bash
 pip install -e . pytest && pytest
