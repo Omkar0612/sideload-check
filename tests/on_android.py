@@ -26,7 +26,9 @@ def output(*command):
 expected = {}
 for n, apk in enumerate(sys.argv[1:], 1):
     from_play = n == len(sys.argv) - 1
-    adb.run("install", "-r", "-t", "-i", s.PLAY if from_play else "org.fdroid.fdroid", apk)
+    # Not adb.run, which gives up after a minute: a fresh emulator can need longer than that.
+    installer = s.PLAY if from_play else "org.fdroid.fdroid"
+    subprocess.run(["adb", "install", "-r", "-t", "-i", installer, apk], check=True, timeout=300)
     package = re.search(r"package: name='([^']+)'", output(str(tools[-1] / "aapt"), "dump", "badging", apk))[1]
     signer = str(tools[-1] / "apksigner")
     printed = output(signer, "verify", "--print-certs", "--min-sdk-version", sdk, "--max-sdk-version", sdk, apk)
