@@ -21,6 +21,16 @@ Apps installed by Google Play were skipped. Add --all to include them.
 
 The app names above are made up.
 
+## Try it without installing
+
+With [uv](https://docs.astral.sh/uv/getting-started/installation/) and [Android platform-tools](https://developer.android.com/tools/releases/platform-tools), turn on USB debugging, connect the phone, accept the prompt and run:
+
+```
+uvx --from https://github.com/Omkar0612/sideload-check/archive/refs/heads/main.zip sideload-check
+```
+
+This lists the apps that did not come from Google Play. To see which are registered, add a Google API key as shown below.
+
 ## Set up
 
 1. Install Python 3.10 or later, Git and [Android platform-tools](https://developer.android.com/tools/releases/platform-tools), so that `adb` works in your terminal.
